@@ -49,11 +49,11 @@ public class FrutaVista extends javax.swing.JFrame {
     }
 
     public JList<String> getLstFrutas() {
-        return lstFrutas;
+        return listaFrutas;
     }
 
     public void setLstFrutas(JList<String> lstFrutas) {
-        this.lstFrutas = lstFrutas;
+        this.listaFrutas = lstFrutas;
     }
 
     
@@ -69,22 +69,36 @@ public class FrutaVista extends javax.swing.JFrame {
     private void initComponents() {
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        lstFrutas = new javax.swing.JList<>();
+        listaFrutas = new javax.swing.JList<>();
         btnSeleccionar = new javax.swing.JButton();
         lblResultado = new javax.swing.JLabel();
+        btnAgregar = new javax.swing.JButton();
+        lblFrutas = new javax.swing.JLabel();
+        txtEscribir = new javax.swing.JTextField();
+        lblTxt = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lstFrutas.setModel(new javax.swing.AbstractListModel<String>() {
+        listaFrutas.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
-        jScrollPane1.setViewportView(lstFrutas);
+        jScrollPane1.setViewportView(listaFrutas);
 
-        btnSeleccionar.setText("Seleccionar");
+        btnSeleccionar.setText("Ver Selección");
+        btnSeleccionar.addActionListener(this::btnSeleccionarActionPerformed);
 
-        lblResultado.setText("Frutas");
+        btnAgregar.setText("Agregar");
+        btnAgregar.addActionListener(this::btnAgregarActionPerformed);
+
+        lblFrutas.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblFrutas.setText("Frutas");
+
+        txtEscribir.addActionListener(this::txtEscribirActionPerformed);
+
+        lblTxt.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblTxt.setText("Escribir fruta");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -93,30 +107,61 @@ public class FrutaVista extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(25, 25, 25)
-                        .addComponent(lblResultado, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(83, 83, 83)
+                        .addGap(110, 110, 110)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(135, 135, 135)
-                        .addComponent(btnSeleccionar, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(119, Short.MAX_VALUE))
+                        .addGap(162, 162, 162)
+                        .addComponent(btnSeleccionar, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(63, 63, 63)
+                        .addComponent(lblResultado, javax.swing.GroupLayout.PREFERRED_SIZE, 311, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblTxt, javax.swing.GroupLayout.DEFAULT_SIZE, 155, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(lblFrutas)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(txtEscribir))
+                .addGap(94, 94, 94)
+                .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(50, 50, 50))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(lblResultado)
-                .addGap(24, 24, 24)
+                .addGap(30, 30, 30)
+                .addComponent(lblFrutas)
+                .addGap(18, 18, 18)
+                .addComponent(lblTxt)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtEscribir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnAgregar))
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSeleccionar)
-                .addContainerGap(63, Short.MAX_VALUE))
+                .addGap(34, 34, 34)
+                .addComponent(lblResultado, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(65, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+
+    }//GEN-LAST:event_btnAgregarActionPerformed
+
+    private void btnSeleccionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeleccionarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSeleccionarActionPerformed
+
+    private void txtEscribirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEscribirActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEscribirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -144,9 +189,14 @@ public class FrutaVista extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnSeleccionar;
+    public javax.swing.JButton btnAgregar;
+    public javax.swing.JButton btnSeleccionar;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lblResultado;
-    private javax.swing.JList<String> lstFrutas;
+    private javax.swing.JLabel lblFrutas;
+    public javax.swing.JLabel lblResultado;
+    private javax.swing.JLabel lblTxt;
+    public javax.swing.JList<String> listaFrutas;
+    public javax.swing.JTextField txtEscribir;
     // End of variables declaration//GEN-END:variables
 }
+
