@@ -13,48 +13,6 @@ import javax.swing.JScrollPane;
  *
  * @author Usuario
  */
-public class FrutaVista extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrutaVista.class.getName());
-
-    /**
-     * Creates new form FrutaVista
-     */
-    public FrutaVista() {
-        initComponents();
-    }
-
-    public JButton getBtnSeleccionar() {
-        return btnSeleccionar;
-    }
-
-    public void setBtnSeleccionar(JButton btnSeleccionar) {
-        this.btnSeleccionar = btnSeleccionar;
-    }
-
-    public JScrollPane getjScrollPane1() {
-        return jScrollPane1;
-    }
-
-    public void setjScrollPane1(JScrollPane jScrollPane1) {
-        this.jScrollPane1 = jScrollPane1;
-    }
-
-    public JLabel getLblResultado() {
-        return lblResultado;
-    }
-
-    public void setLblResultado(JLabel lblResultado) {
-        this.lblResultado = lblResultado;
-    }
-
-    public JList<String> getLstFrutas() {
-        return listaFrutas;
-    }
-
-    public void setLstFrutas(JList<String> lstFrutas) {
-        this.listaFrutas = lstFrutas;
-    }
 
     
     
